@@ -1,0 +1,2541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cleo – My Virtual Buddy | Club Med</title>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-blue: #1e2848;
+            --yellow: #fdbe00;
+            --soft-green: #a7bfb9;
+            --off-white: #f5f5f5;
+            --sand: #d7cdc1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Newsreader', serif;
+            background: linear-gradient(135deg, var(--off-white) 0%, #e8e8e8 100%);
+            min-height: 100vh;
+            color: var(--deep-blue);
+        }
+
+        .header {
+            background: var(--deep-blue);
+            color: white;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(30, 40, 72, 0.15);
+        }
+
+        .university-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--yellow);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            opacity: 0.8;
+            font-size: 1rem;
+        }
+
+        .ribbon {
+            background: var(--soft-green);
+            color: var(--deep-blue);
+            text-align: center;
+            padding: 0.75rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            min-height: calc(100vh - 200px);
+        }
+
+        .phone-mockup {
+            background: white;
+            border-radius: 30px;
+            padding: 1.5rem;
+            box-shadow: 0 20px 60px rgba(30, 40, 72, 0.1);
+            max-width: 420px;
+            margin: 0 auto;
+            position: absolute;
+            left: 50%;
+            top: 2rem;
+            transform: translateX(-50%);
+            transition: all 0.8s ease;
+            z-index: 10;
+        }
+
+        .phone-mockup.slide-out {
+            transform: translate(-150%, -50%);
+            opacity: 0;
+        }
+
+        .phone-screen {
+            background: var(--off-white);
+            border-radius: 20px;
+            padding: 2rem;
+            min-height: 580px;
+            position: relative;
+        }
+
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideIn 0.5s ease forwards;
+        }
+
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .bot-avatar {
+            width: 32px;
+            height: 32px;
+            background: var(--yellow);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--deep-blue);
+            flex-shrink: 0;
+        }
+
+        .message-bubble {
+            background: white;
+            padding: 1rem 1.25rem;
+            border-radius: 18px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            max-width: 85%;
+            line-height: 1.5;
+        }
+
+        .thinking-animation {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .thinking-dots {
+            display: flex;
+            gap: 4px;
+            padding: 1rem 1.25rem;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--soft-green);
+            border-radius: 50%;
+            animation: pulse 1.4s ease-in-out infinite both;
+        }
+
+        .dot:nth-child(1) { animation-delay: -0.32s; }
+        .dot:nth-child(2) { animation-delay: -0.16s; }
+        .dot:nth-child(3) { animation-delay: 0s; }
+
+        @keyframes pulse {
+            0%, 80%, 100% {
+                transform: scale(0.8);
+                opacity: 0.5;
+            }
+            40% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .chips-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .chip {
+            background: var(--sand);
+            border: 2px solid transparent;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            user-select: none;
+            outline: none;
+        }
+
+        .chip:hover {
+            background: var(--soft-green);
+            transform: translateY(-2px);
+        }
+
+        .chip.selected {
+            background: var(--yellow);
+            border-color: var(--deep-blue);
+            font-weight: 500;
+        }
+
+        .continue-btn {
+            background: var(--deep-blue);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 500;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .continue-btn.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .continue-btn:hover.active {
+            background: #2a3a5c;
+            transform: translateY(-2px);
+        }
+
+        .results-panel {
+            background: white;
+            border-radius: 20px;
+            padding: 0;
+            box-shadow: 0 20px 60px rgba(30, 40, 72, 0.1);
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.8s ease;
+            position: fixed;
+            top: 2rem;
+            left: 50%;
+            transform: translateX(-50%) scale(0.8);
+            width: calc(100% - 4rem);
+            max-width: 1400px;
+            height: calc(100vh - 4rem);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .results-panel.visible {
+            opacity: 1;
+            transform: translateX(-50%) scale(1);
+        }
+
+        .congratulations-section {
+            background: linear-gradient(135deg, var(--deep-blue) 0%, #2a3a5c 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 20px 20px 0 0;
+            text-align: center;
+        }
+
+        .congrats-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .congrats-header {
+            margin-bottom: 2rem;
+        }
+
+        .congrats-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .congrats-title {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--yellow);
+        }
+
+        .congrats-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 0;
+        }
+
+        .pass-unlock-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .pass-preview {
+            flex-shrink: 0;
+        }
+
+        .mini-passport {
+            background: white;
+            color: var(--deep-blue);
+            border-radius: 15px;
+            padding: 1.5rem;
+            width: 200px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 2px solid var(--yellow);
+        }
+
+        .mini-passport-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--sand);
+        }
+
+        .mini-passport-info {
+            flex: 1;
+        }
+
+        .mini-event {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--deep-blue);
+        }
+
+        .mini-location {
+            font-size: 0.7rem;
+            color: #666;
+        }
+
+        .mini-passport-name {
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            color: var(--deep-blue);
+        }
+
+        .mini-passport-status {
+            font-size: 0.8rem;
+            text-align: center;
+            background: var(--soft-green);
+            color: var(--deep-blue);
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+
+        .view-pass-btn {
+            flex: 1;
+            background: var(--yellow);
+            border: none;
+            border-radius: 15px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--deep-blue);
+            text-align: left;
+        }
+
+        .view-pass-btn:hover {
+            background: #f0b000;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(253, 190, 0, 0.3);
+        }
+
+        .view-pass-btn .btn-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .view-pass-btn .btn-content {
+            flex: 1;
+        }
+
+        .view-pass-btn .btn-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .view-pass-btn .btn-subtitle {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .view-pass-btn .btn-arrow {
+            font-size: 1.5rem;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .view-pass-btn:hover .btn-arrow {
+            transform: translateX(5px);
+        }
+
+        .resources-section {
+            flex: 1;
+            padding: 2rem;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-content: start;
+        }
+
+        .section {
+            margin-bottom: 2rem;
+        }
+
+        .section h3 {
+            color: var(--deep-blue);
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .video-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .video-card {
+            background: var(--off-white);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .video-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .video-thumbnail {
+            width: 100%;
+            height: 180px;
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .thumbnail-bg {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .video-thumbnail:hover .video-overlay {
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .play-button {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            margin-left: 4px;
+        }
+
+        .video-thumbnail:hover .play-button {
+            background: white;
+            transform: scale(1.1);
+        }
+
+        .video-duration {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .video-title-overlay {
+            position: absolute;
+            bottom: 8px;
+            left: 8px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        .video-info {
+            padding: 1rem;
+        }
+
+        .video-title {
+            font-weight: 500;
+            color: var(--deep-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .badge {
+            background: var(--yellow);
+            color: var(--deep-blue);
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .doc-cards {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .doc-card {
+            background: var(--sand);
+            padding: 1.25rem;
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--deep-blue);
+            transition: all 0.3s ease;
+            display: block;
+        }
+
+        .doc-card:hover {
+            background: var(--soft-green);
+            transform: translateY(-2px);
+        }
+
+        .checklist {
+            background: var(--off-white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .checklist h4 {
+            color: var(--deep-blue);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .checklist-item:hover {
+            background: white;
+        }
+
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--soft-green);
+            border-radius: 4px;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .action-btn {
+            background: var(--deep-blue);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .action-btn:hover {
+            background: #2a3a5c;
+            transform: translateY(-2px);
+        }
+
+        .footer-message {
+            background: var(--yellow);
+            color: var(--deep-blue);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 500;
+            margin-top: 2rem;
+        }
+
+        .welcome-pack-section {
+            margin-bottom: 2rem;
+        }
+
+        .welcome-pack-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--deep-blue) 0%, #2a3a5c 100%);
+            border: none;
+            border-radius: 20px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 8px 25px rgba(30, 40, 72, 0.2);
+        }
+
+        .welcome-pack-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(30, 40, 72, 0.3);
+        }
+
+        .btn-icon {
+            font-size: 2.5rem;
+            flex-shrink: 0;
+        }
+
+        .btn-content {
+            flex: 1;
+            text-align: left;
+        }
+
+        .btn-title {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .btn-subtitle {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+        .btn-arrow {
+            color: var(--yellow);
+            font-size: 1.5rem;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .welcome-pack-btn:hover .btn-arrow {
+            transform: translateX(5px);
+        }
+
+        .passport-card {
+            background: linear-gradient(135deg, white 0%, #fafafa 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 0 auto 2rem;
+            max-width: 450px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            border: 3px solid var(--deep-blue);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .passport-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, var(--yellow) 0%, var(--soft-green) 50%, var(--yellow) 100%);
+        }
+
+        .passport-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--sand);
+        }
+
+        .passport-title {
+            text-align: left;
+            flex: 1;
+        }
+
+        .passport-event {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--deep-blue);
+        }
+
+        .passport-location {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .passport-body {
+            margin-bottom: 1.5rem;
+        }
+
+        .passport-name {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: var(--off-white);
+            border-radius: 12px;
+        }
+
+        .passport-name .label {
+            font-size: 0.8rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.25rem;
+        }
+
+        .passport-name .value {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--deep-blue);
+        }
+
+        .personality-icon {
+            font-size: 3rem;
+            text-align: center;
+            margin: 1rem 0;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+        }
+
+        .status-level {
+            background: linear-gradient(135deg, var(--deep-blue) 0%, #2a3a5c 100%);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            text-align: center;
+            margin: 1rem 0;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(30, 40, 72, 0.3);
+        }
+
+        .challenge-highlight {
+            background: var(--soft-green);
+            color: var(--deep-blue);
+            padding: 1rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+            text-align: center;
+            font-weight: 500;
+            border-left: 4px solid var(--yellow);
+        }
+
+        .passport-details {
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-item .label {
+            font-size: 0.8rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-item .value {
+            font-weight: 500;
+            color: var(--deep-blue);
+            text-align: right;
+            max-width: 60%;
+        }
+
+
+
+        .passport-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: 2rem;
+        }
+
+        .passport-popup.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .passport-popup-content {
+            background: white;
+            border-radius: 25px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .passport-popup.visible .passport-popup-content {
+            transform: scale(1);
+        }
+
+        .popup-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--sand);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .popup-close:hover {
+            background: var(--soft-green);
+            transform: scale(1.1);
+        }
+
+        .floating-cleo {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--yellow) 0%, #f0b000 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(253, 190, 0, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            border: 3px solid white;
+            font-weight: 700;
+            color: var(--deep-blue);
+            font-size: 0.9rem;
+        }
+
+        .floating-cleo:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(253, 190, 0, 0.6);
+        }
+
+        .quick-links-menu {
+            position: fixed;
+            bottom: 6rem;
+            right: 2rem;
+            background: white;
+            border-radius: 15px;
+            padding: 1rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            transform: scale(0.8) translateY(20px);
+            transition: all 0.3s ease;
+            z-index: 999;
+            min-width: 200px;
+            pointer-events: none;
+        }
+
+        .quick-links-menu.visible {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            pointer-events: auto;
+        }
+
+        .quick-links-menu h4 {
+            color: var(--deep-blue);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            text-align: center;
+        }
+
+        .quick-link {
+            display: block;
+            padding: 0.5rem 0.75rem;
+            color: var(--deep-blue);
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            margin-bottom: 0.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .quick-link:hover {
+            background: var(--off-white);
+            transform: translateX(4px);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+                min-height: auto;
+            }
+
+            .header {
+                padding: 1rem;
+            }
+
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .phone-mockup {
+                max-width: 90%;
+                position: static;
+                left: auto;
+                top: auto;
+                transform: none;
+                margin: 0 auto;
+            }
+
+            .phone-mockup.slide-out {
+                transform: translateX(-100%);
+            }
+
+            .results-panel {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                width: 100%;
+                height: 100vh;
+                max-width: none;
+                border-radius: 0;
+                padding: 0;
+                margin: 0;
+                transform: translateY(100%);
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .results-panel.visible {
+                transform: translateY(0);
+            }
+
+            .congratulations-section {
+                padding: 2rem 1rem;
+                border-radius: 0;
+            }
+
+            .congrats-title {
+                font-size: 2rem;
+            }
+
+            .congrats-subtitle {
+                font-size: 1rem;
+            }
+
+            .pass-unlock-card {
+                flex-direction: column;
+                gap: 1.5rem;
+                padding: 1.5rem;
+            }
+
+            .mini-passport {
+                width: 100%;
+                max-width: 280px;
+            }
+
+            .view-pass-btn {
+                width: 100%;
+                max-width: 280px;
+                margin: 0 auto;
+            }
+
+            .resources-section {
+                padding: 1rem;
+            }
+
+            .resources-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .section {
+                margin-bottom: 1.5rem;
+            }
+
+            .section h3 {
+                font-size: 1.2rem;
+                margin-bottom: 1rem;
+                text-align: center;
+                padding: 0.5rem;
+                background: var(--off-white);
+                border-radius: 12px;
+            }
+
+            .video-card {
+                margin-bottom: 1rem;
+            }
+
+            .video-thumbnail {
+                height: 160px;
+            }
+
+            .checklist {
+                padding: 1rem;
+                margin-bottom: 1rem;
+            }
+
+            .checklist h4 {
+                font-size: 1rem;
+                text-align: center;
+                margin-bottom: 1rem;
+            }
+
+            .passport-card {
+                max-width: 100%;
+                margin: 0 0 1.5rem 0;
+                padding: 1.5rem;
+            }
+
+            .passport-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.5rem;
+            }
+
+            .passport-details {
+                gap: 0.5rem;
+            }
+
+            .detail-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.25rem;
+                padding: 0.75rem;
+                background: var(--off-white);
+                border-radius: 8px;
+                border-bottom: none;
+            }
+
+            .detail-item .value {
+                max-width: 100%;
+                text-align: left;
+                font-size: 0.9rem;
+            }
+
+
+
+            .welcome-pack-btn {
+                padding: 1.25rem;
+                gap: 0.75rem;
+            }
+
+            .btn-title {
+                font-size: 1.1rem;
+            }
+
+            .btn-subtitle {
+                font-size: 0.85rem;
+            }
+
+            .passport-popup {
+                padding: 1rem;
+            }
+
+            .passport-popup-content {
+                padding: 1.5rem;
+                max-height: 95vh;
+            }
+
+            .chips-container {
+                justify-content: center;
+            }
+
+            .actions {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .action-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .floating-cleo {
+                bottom: 1rem;
+                right: 1rem;
+                width: 50px;
+                height: 50px;
+                font-size: 0.8rem;
+            }
+
+            .quick-links-menu {
+                bottom: 4rem;
+                right: 1rem;
+                left: 1rem;
+                width: auto;
+                min-width: auto;
+            }
+
+            .doc-cards {
+                gap: 0.75rem;
+            }
+
+            .doc-card {
+                padding: 1rem;
+                text-align: center;
+            }
+
+            .footer-message {
+                margin-top: 1.5rem;
+                padding: 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="university-title">
+            Université des Talents
+        </div>
+        <h1>Cleo – My Virtual Buddy</h1>
+        <p>Academy Days • Marrakech 2025</p>
+    </header>
+
+    <div class="ribbon">
+        Prototype – Demo only | Digital to guide, humans create the magic
+    </div>
+
+    <div class="container">
+        <div class="phone-mockup" id="phoneMockup">
+            <div class="phone-screen">
+                <div class="chat-container" id="chatContainer">
+                </div>
+            </div>
+        </div>
+
+        <div class="results-panel" id="resultsPanel">
+            <!-- Close button -->
+            <button class="results-close" onclick="goBackToConversation()" style="
+                position: fixed;
+                top: 1rem;
+                right: 1rem;
+                background: rgba(255, 255, 255, 0.9);
+                border: none;
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.2rem;
+                color: var(--deep-blue);
+                transition: all 0.3s ease;
+                z-index: 2001;
+                backdrop-filter: blur(10px);
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            " onmouseover="this.style.background='rgba(255, 255, 255, 1)'; this.style.transform='scale(1.1)'" onmouseout="this.style.background='rgba(255, 255, 255, 0.9)'; this.style.transform='scale(1)'">×</button>
+            
+            <!-- Section 1: Congratulations & Pass -->
+            <div class="congratulations-section">
+                <div class="congrats-content">
+                    <div class="congrats-header">
+                        <div class="congrats-icon">🎉</div>
+                        <h2 class="congrats-title">Congratulations!</h2>
+                        <p class="congrats-subtitle">You've unlocked your Academy Days pass</p>
+                    </div>
+                    
+                    <div style="text-align: center; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                        <h3 style="color: white; font-size: 1.3rem; font-weight: 600; margin-bottom: 1rem;">
+                            🎫 Your Academy Days Pass
+                        </h3>
+                        <p style="color: rgba(255, 255, 255, 0.9); font-size: 1rem; line-height: 1.6; margin-bottom: 1.5rem;">
+                            Below you'll find everything you need for Academy Days success: Your personalized pass 
+                            contains your profile, leadership style, and Workday onboarding access. Watch curated 
+                            videos featuring key speakers, leadership insights, and Club Med culture essentials. 
+                            Follow your customized action plan with pre-event preparation, daily priorities, 
+                            and post-event follow-up tasks - all tailored to your role and objectives.
+                        </p>
+                        <div style="background: rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 1.25rem; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2);">
+                            <p style="color: rgba(255, 255, 255, 0.95); font-size: 0.9rem; margin: 0; font-style: italic;">
+                                💡 <strong>Your pass includes:</strong> Personalized training • Cultural resources • 
+                                Preparatory actions • Workday onboarding access
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: center; max-width: 500px; margin: 0 auto;">
+                        <button class="view-pass-btn" onclick="showWelcomePack()" style="
+                            background: linear-gradient(135deg, var(--yellow) 0%, #f0b000 100%);
+                            border: none;
+                            border-radius: 20px;
+                            padding: 2rem;
+                            cursor: pointer;
+                            transition: all 0.3s ease;
+                            display: flex;
+                            align-items: center;
+                            gap: 1.5rem;
+                            color: var(--deep-blue);
+                            text-align: left;
+                            width: 100%;
+                            box-shadow: 0 10px 30px rgba(253, 190, 0, 0.3);
+                            border: 3px solid rgba(255, 255, 255, 0.3);
+                        " onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 15px 40px rgba(253, 190, 0, 0.4)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 30px rgba(253, 190, 0, 0.3)'">
+                            <div style="font-size: 3rem; flex-shrink: 0;">🎫</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem;">View My Academy Days Pass</div>
+                                <div style="font-size: 1rem; opacity: 0.8; font-weight: 500;">Your gateway to personalized onboarding</div>
+                            </div>
+                            <div style="color: var(--deep-blue); font-size: 2rem; font-weight: bold; transition: transform 0.3s ease;">→</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Resources & Action Plan -->
+            <div class="resources-section">
+                <div class="resources-grid">
+                    <div class="left-column">
+                        <div class="section" id="peopleSection">
+                            <h3>🤝 Key People & Strategic Networking</h3>
+                            <div class="video-grid" id="peopleVideos">
+                                <div class="video-card" onclick="playVideo('leadership-welcome')">
+                                    <div class="video-thumbnail">
+                                        <div class="thumbnail-bg" style="background: linear-gradient(135deg, #1e2848 0%, #2a3a5c 100%);">
+                                            <svg width="80" height="80" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <circle cx="50" cy="40" r="20" fill="#fdbe00"/>
+                                                <rect x="30" y="65" width="40" height="15" rx="3" fill="#fdbe00"/>
+                                                <text x="50" y="45" text-anchor="middle" fill="#1e2848" font-size="10" font-weight="600">CEO</text>
+                                            </svg>
+                                        </div>
+                                        <div class="video-overlay">
+                                            <div class="play-button">
+                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                    <path d="M8 5v14l11-7z" fill="#1e2848"/>
+                                                </svg>
+                                            </div>
+                                        </div>
+                                        <div class="video-duration">5:12</div>
+                                        <div class="video-title-overlay">Leadership Welcome</div>
+                                    </div>
+                                    <div class="video-info">
+                                        <div class="video-title">CEO Welcome & Strategic Vision</div>
+                                        <span class="badge">Must Watch</span>
+                                    </div>
+                                </div>
+
+                                <div class="video-card" onclick="playVideo('key-speakers')">
+                                    <div class="video-thumbnail">
+                                        <div class="thumbnail-bg" style="background: linear-gradient(135deg, #a7bfb9 0%, #8aa8a1 100%);">
+                                            <svg width="80" height="80" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <circle cx="30" cy="35" r="12" fill="white" opacity="0.9"/>
+                                                <circle cx="70" cy="35" r="12" fill="white" opacity="0.8"/>
+                                                <circle cx="50" cy="60" r="15" fill="white"/>
+                                                <text x="50" y="85" text-anchor="middle" fill="#1e2848" font-size="8" font-weight="600">SPEAKERS</text>
+                                            </svg>
+                                        </div>
+                                        <div class="video-overlay">
+                                            <div class="play-button">
+                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                    <path d="M8 5v14l11-7z" fill="#1e2848"/>
+                                                </svg>
+                                            </div>
+                                        </div>
+                                        <div class="video-duration">3:45</div>
+                                        <div class="video-title-overlay">Key Speakers</div>
+                                    </div>
+                                    <div class="video-info">
+                                        <div class="video-title">Meet Your Key Speakers & Workshop Leaders</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section" id="spiritSection">
+                            <h3>🎯 Strategic Elements</h3>
+                            <div class="video-card" onclick="playVideo('club-med-spirit')">
+                                <div class="video-thumbnail">
+                                    <div class="thumbnail-bg" style="background: linear-gradient(135deg, #1e2848 0%, #2a3a5c 100%);">
+                                        <svg width="80" height="80" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <circle cx="50" cy="50" r="45" fill="#fdbe00"/>
+                                            <text x="50" y="35" text-anchor="middle" fill="#1e2848" font-size="12" font-weight="600">CLUB</text>
+                                            <text x="50" y="50" text-anchor="middle" fill="#1e2848" font-size="12" font-weight="600">MED</text>
+                                            <text x="50" y="65" text-anchor="middle" fill="#1e2848" font-size="8">SPIRIT</text>
+                                        </svg>
+                                    </div>
+                                    <div class="video-overlay">
+                                        <div class="play-button">
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                <path d="M8 5v14l11-7z" fill="#1e2848"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div class="video-duration">2:15</div>
+                                    <div class="video-title-overlay">Club Med Spirit</div>
+                                </div>
+                                <div class="video-info">
+                                    <div class="video-title">Club Med Spirit (start here)</div>
+                                    <span class="badge">Essential</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section" id="docsSection">
+                            <h3>📖 Quick Resources</h3>
+                            <div class="doc-cards" id="docCards">
+                                <a href="#" class="doc-card">Academy Days Complete Guide</a>
+                                <a href="#" class="doc-card">3-Day Program Schedule</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="right-column">
+                        <div class="section" id="checklistsSection">
+                            <h3>✅ Your Academy Days Action Plan</h3>
+                            <div class="checklist">
+                                <h4>Pre-Event Preparation</h4>
+                                <div id="preEventList">
+                                    <div class="checklist-item">
+                                        <div class="checkbox"></div>
+                                        <span>Review personalized agenda & priority sessions</span>
+                                    </div>
+                                    <div class="checklist-item">
+                                        <div class="checkbox"></div>
+                                        <span>Identify key people to connect with</span>
+                                    </div>
+                                    <div class="checklist-item">
+                                        <div class="checkbox"></div>
+                                        <span>Confirm travel & accommodation details</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="checklist">
+                                <h4>Day 1 Priorities</h4>
+                                <div id="day1List">
+                                    <div class="checklist-item">
+                                        <div class="checkbox"></div>
+                                        <span>Attend opening plenary & orientation</span>
+                                    </div>
+                                    <div class="checklist-item">
+                                        <div class="checkbox"></div>
+                                        <span>Introduce yourself to 3 new strategic contacts</span>
+                                    </div>
+                                    <div class="checklist-item">
+                                        <div class="checkbox"></div>
+                                        <span>Visit Innovation Lab during break</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="checklist">
+                                <h4>Day 2 Priorities</h4>
+                                <div id="day2List">
+                                    <div class="checklist-item">
+                                        <div class="checkbox"></div>
+                                        <span>Participate in strategic workshops</span>
+                                    </div>
+                                    <div class="checklist-item">
+                                        <div class="checkbox"></div>
+                                        <span>Deepen Day 1 connections</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="checklist">
+                                <h4>Day 3 Priorities</h4>
+                                <div id="day3List">
+                                    <div class="checklist-item">
+                                        <div class="checkbox"></div>
+                                        <span>Finalize contact exchanges</span>
+                                    </div>
+                                    <div class="checklist-item">
+                                        <div class="checkbox"></div>
+                                        <span>Attend closing session</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="checklist">
+                                <h4>Post-Event Follow-Up</h4>
+                                <div id="postEventList">
+                                    <div class="checklist-item">
+                                        <div class="checkbox"></div>
+                                        <span>Send follow-up messages within 48h</span>
+                                    </div>
+                                    <div class="checklist-item">
+                                        <div class="checkbox"></div>
+                                        <span>Organize notes & learnings</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Cleo Button -->
+    <div class="floating-cleo" onclick="toggleQuickLinks()">
+        Cleo
+    </div>
+
+    <!-- Quick Links Menu -->
+    <div class="quick-links-menu" id="quickLinksMenu">
+        <h4>🚀 Quick Links</h4>
+        <a href="#" class="quick-link" onclick="accessWorkday()">💼 Workday Onboarding</a>
+        <a href="#" class="quick-link" onclick="alert('Detailed 3-day program')">📅 Full Program</a>
+        <a href="#" class="quick-link" onclick="alert('Key contacts and networking')">🤝 Key Contacts</a>
+        <a href="#" class="quick-link" onclick="alert('Practical info: venue, transport')">📍 Practical Info</a>
+        <a href="#" class="quick-link" onclick="alert('Innovation Lab and demonstrations')">🚀 Innovation Lab</a>
+        <a href="#" class="quick-link" onclick="alert('Resources and documentation')">📖 Resources</a>
+        <a href="#" class="quick-link" onclick="alert('Academy Days To-Do List')">✅ My To-Do List</a>
+        <div style="border-top: 1px solid #eee; margin: 0.75rem 0; padding-top: 0.75rem;">
+            <a href="#" class="quick-link" onclick="goBackToConversation()" style="color: var(--soft-green); font-weight: 600;">
+                ← Retour à la conversation avec Cleo
+            </a>
+        </div>
+    </div>
+
+    <!-- Passport Popup -->
+    <div class="passport-popup" id="passportPopup" onclick="closeWelcomePack(event)">
+        <div class="passport-popup-content" onclick="event.stopPropagation()">
+            <button class="popup-close" onclick="closeWelcomePack()">×</button>
+            <div class="passport-card">
+                <div class="passport-header">
+                    <div class="passport-logo">
+                        <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="45" fill="#fdbe00"/>
+                            <text x="50" y="35" text-anchor="middle" fill="#1e2848" font-size="10" font-weight="600">CLUB</text>
+                            <text x="50" y="50" text-anchor="middle" fill="#1e2848" font-size="10" font-weight="600">MED</text>
+                            <text x="50" y="65" text-anchor="middle" fill="#1e2848" font-size="6">ACADEMY</text>
+                        </svg>
+                    </div>
+                    <div class="passport-title">
+                        <div class="passport-event">Academy Days Pass</div>
+                        <div class="passport-location">Academy Days 2025 • Marrakech</div>
+                    </div>
+                </div>
+                
+                <div class="passport-body">
+                    <div class="passport-name">
+                        <div class="label">Participant Name</div>
+                        <div class="value" id="passportName">PARTICIPANT</div>
+                    </div>
+                    
+                    <div class="personality-icon" id="personalityIcon">🎯</div>
+                    
+                    <div class="status-level" id="statusLevel">
+                        Strategic Leader
+                    </div>
+                    
+                    <div class="challenge-highlight" id="challengeHighlight">
+                        🎯 Primary Focus: Strategic Leadership Development
+                    </div>
+                    
+                    <div class="passport-details">
+                        <div class="detail-item">
+                            <div class="label">Club Med Status</div>
+                            <div class="value" id="clubMedStatus">MKT</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="label">Academy Days Approach</div>
+                            <div class="value" id="userApproach">Strategic & focused</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="label">Pass Issued</div>
+                            <div class="value" id="generatedDate"></div>
+                        </div>
+                    </div>
+                </div>
+                
+
+                
+                <!-- Workday Access Section -->
+                <div style="margin-top: 2rem; padding-top: 2rem; border-top: 2px solid var(--sand);">
+                    <div style="text-align: center; margin-bottom: 1.5rem;">
+                        <h4 style="color: var(--deep-blue); font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem;">
+                            🚀 Continue Your Journey
+                        </h4>
+                        <p style="color: #666; font-size: 0.9rem; margin: 0;">
+                            Access your personalized onboarding experience, training modules, and company culture resources
+                        </p>
+                    </div>
+                    
+                    <a href="https://wd3.myworkday.com/clubmed/d/home.htmld"
+   target="_blank" rel="noopener"
+   style="
+     width: 100%;
+     display: flex; align-items: center; gap: 1rem;
+     background: linear-gradient(135deg, var(--deep-blue) 0%, #2a3a5c 100%);
+     color: white; text-decoration: none;
+     border-radius: 15px; padding: 1.25rem;
+     box-shadow: 0 4px 15px rgba(30,40,72,.3);
+     font-family: inherit; font-size: 1rem;
+     transition: transform .3s ease, box-shadow .3s ease;
+   "
+   onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(30,40,72,.4)'"
+   onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(30,40,72,.3)'">
+  <div style="font-size: 2rem; flex-shrink: 0;">💼</div>
+  <div style="flex: 1; text-align: left;">
+    <div style="font-weight: 600; margin-bottom: .25rem;">Access Workday Onboarding</div>
+    <div style="font-size: .85rem; opacity: .9;">Complete your learning journey & cultural integration</div>
+  </div>
+  <div style="color: var(--yellow); font-size: 1.5rem; font-weight: bold;">→</div>
+</a>
+>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // All UI strings for easy translation
+        const STRINGS = {
+            greeting: "Hello! I'm Cleo, your virtual buddy for Academy Days Marrakech! 🏛️ Three intensive days of meetings, workshops, plenaries, and networking events await you. I'm here to help you make the most of this strategic gathering.",
+            nameQuestion: "First, what's your first name? I'd love to personalize your experience! 😊",
+            empathyQuestion: "How are you approaching these Academy Days?",
+            statusQuestion: "What's your current status at Club Med?",
+            challengeQuestion: "What's your main objective for these Academy Days?",
+            leadershipQuestion: "What type of leader are you? (Based on your Club Med Leadership Assessment)",
+            readyQuestion: "Perfect! Thank you for sharing these details with me. I'm excited to see you make the most of Academy Days - it's going to be an incredible experience! I've created a personalized guide just for you with everything you need to know. Your Academy Days pass will also give you access to your complete Workday onboarding experience with personalized training and cultural resources. Don't hesitate to ask me anything during your stay - I'm here to help! 🌟",
+            readyButton: "Show me my personalized guide",
+            
+            statuses: {
+                lc: "LC 🏝️",
+                mkt1: "MKT 1 📊",
+                mkt2: "MKT 2 📈",
+                mktplus1: "MKT+1 🎯",
+                mktplus2: "MKT+2 🚀",
+                mktplus3: "MKT+3 👑",
+                lkt: "LKT ⭐"
+            },
+
+            challenges: {
+                learning: "Learn and acquire new skills 📚",
+                networking: "Develop my professional network 🤝",
+                innovation: "Discover the latest innovations 🚀",
+                strategy: "Understand the global strategy 🎯",
+                leadership: "Strengthen my leadership skills 👑",
+                collaboration: "Create synergies between teams 🔗"
+            },
+
+            leadershipStyles: {
+                authentic: "Authentic Leader - Leading with authenticity and values 🌟",
+                influence: "Influence Leader - Inspiring and motivating others 🚀",
+                coach: "Coach Leader - Developing and empowering teams 🤝",
+                strategic: "Strategic Leader - Driving vision and transformation 🎯"
+            }
+        };
+
+        let currentStep = 0;
+        let userName = '';
+        let userStatus = '';
+        let userChallenge = '';
+        let userLeadership = '';
+        let userApproach = '';
+
+        // Chat flow management
+        const chatSteps = [
+            { type: 'bot', content: STRINGS.greeting },
+            { type: 'name', content: STRINGS.nameQuestion },
+            { type: 'status', content: STRINGS.statusQuestion },
+            { type: 'empathy', content: STRINGS.empathyQuestion },
+            { type: 'challenge', content: STRINGS.challengeQuestion },
+            { type: 'leadership', content: STRINGS.leadershipQuestion },
+            { type: 'ready', content: STRINGS.readyQuestion }
+        ];
+
+
+
+        function startPersonalization() {
+            // Reset variables
+            currentStep = 0;
+            userName = '';
+            userStatus = '';
+            userChallenge = '';
+            userLeadership = '';
+            userApproach = '';
+            
+            addMessage('bot', STRINGS.greeting);
+            setTimeout(() => nextStep(), 1500);
+        }
+
+        function showThinkingAnimation() {
+            return new Promise(resolve => {
+                const chatContainer = document.getElementById('chatContainer');
+                const thinkingDiv = document.createElement('div');
+                thinkingDiv.className = 'thinking-animation';
+                thinkingDiv.innerHTML = `
+                    <div class="bot-avatar">Cleo</div>
+                    <div class="thinking-dots">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                `;
+                chatContainer.appendChild(thinkingDiv);
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+
+                setTimeout(() => {
+                    thinkingDiv.remove();
+                    resolve();
+                }, 700);
+            });
+        }
+
+        async function addMessage(type, content, options = {}) {
+            if (type === 'bot') {
+                await showThinkingAnimation();
+            }
+
+            const chatContainer = document.getElementById('chatContainer');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message';
+
+            if (type === 'bot') {
+                messageDiv.innerHTML = `
+                    <div class="bot-avatar">Cleo</div>
+                    <div class="message-bubble">${content}</div>
+                `;
+            } else if (type === 'name') {
+                messageDiv.innerHTML = `
+                    <div class="bot-avatar">Cleo</div>
+                    <div class="message-bubble">
+                        ${content}
+                        <div style="margin-top: 1rem;">
+                            <input type="text" id="nameInput" placeholder="Your first name..." style="
+                                width: 100%;
+                                padding: 0.75rem;
+                                border: 2px solid var(--sand);
+                                border-radius: 12px;
+                                font-family: inherit;
+                                font-size: 1rem;
+                                outline: none;
+                                transition: border-color 0.3s ease;
+                            " onkeypress="if(event.key==='Enter') submitName()">
+                            <button onclick="submitName()" style="
+                                background: var(--deep-blue);
+                                color: white;
+                                border: none;
+                                padding: 0.75rem 1.5rem;
+                                border-radius: 25px;
+                                cursor: pointer;
+                                font-family: inherit;
+                                font-size: 0.9rem;
+                                font-weight: 500;
+                                margin-top: 0.75rem;
+                                transition: all 0.3s ease;
+                            " onmouseover="this.style.background='#2a3a5c'" onmouseout="this.style.background='var(--deep-blue)'">
+                                Continue ✨
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'status') {
+                messageDiv.innerHTML = `
+                    <div class="bot-avatar">Cleo</div>
+                    <div class="message-bubble">
+                        ${content}
+                        <div class="chips-container" id="${type}Chips">
+                            ${createStatusChips()}
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'empathy') {
+                messageDiv.innerHTML = `
+                    <div class="bot-avatar">Cleo</div>
+                    <div class="message-bubble">
+                        ${content}
+                        <div class="chips-container" id="${type}Chips">
+                            ${createEmpathyChips()}
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'challenge') {
+                messageDiv.innerHTML = `
+                    <div class="bot-avatar">Cleo</div>
+                    <div class="message-bubble">
+                        ${content}
+                        <div class="chips-container" id="${type}Chips">
+                            ${createChallengeChips()}
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'leadership') {
+                messageDiv.innerHTML = `
+                    <div class="bot-avatar">Cleo</div>
+                    <div class="message-bubble">
+                        ${content}
+                        <div class="chips-container" id="${type}Chips">
+                            ${createLeadershipChips()}
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'ready') {
+                messageDiv.innerHTML = `
+                    <div class="bot-avatar">Cleo</div>
+                    <div class="message-bubble">
+                        ${content}
+                        <button class="continue-btn active" onclick="showResults()">${STRINGS.readyButton}</button>
+                    </div>
+                `;
+            }
+
+            chatContainer.appendChild(messageDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+
+            if (['empathy', 'status', 'challenge', 'leadership'].includes(type)) {
+                setupChipInteractions(type);
+            }
+        }
+
+        function createStatusChips() {
+            const items = STRINGS.statuses;
+            return Object.entries(items).map(([key, value]) => 
+                `<div class="chip" tabindex="0" data-value="${key}" role="button" aria-pressed="false">${value}</div>`
+            ).join('');
+        }
+
+        function createEmpathyChips() {
+            const empathyOptions = [
+                "Strategic & focused 🎯",
+                "Energized & ready to engage! 🚀",
+                "Curious about the innovations 🤔"
+            ];
+            return empathyOptions.map((option, index) => 
+                `<div class="chip" tabindex="0" data-value="empathy${index}" role="button" aria-pressed="false">${option}</div>`
+            ).join('');
+        }
+
+        function createChallengeChips() {
+            const items = STRINGS.challenges;
+            return Object.entries(items).map(([key, value]) => 
+                `<div class="chip" tabindex="0" data-value="${key}" role="button" aria-pressed="false">${value}</div>`
+            ).join('');
+        }
+
+        function createLeadershipChips() {
+            const items = STRINGS.leadershipStyles;
+            return Object.entries(items).map(([key, value]) => 
+                `<div class="chip" tabindex="0" data-value="${key}" role="button" aria-pressed="false">${value}</div>`
+            ).join('');
+        }
+
+        function setupChipInteractions(type) {
+            const chips = document.querySelectorAll(`#${type}Chips .chip`);
+            
+            chips.forEach(chip => {
+                chip.addEventListener('click', () => toggleChip(chip, type));
+                chip.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        toggleChip(chip, type);
+                    }
+                });
+            });
+        }
+
+        function toggleChip(chip, type) {
+            const value = chip.dataset.value;
+
+            if (['empathy', 'status', 'challenge', 'leadership'].includes(type)) {
+                // For single-selection questions, only allow one selection and auto-advance
+                const allChips = document.querySelectorAll(`#${type}Chips .chip`);
+                allChips.forEach(c => {
+                    c.classList.remove('selected');
+                    c.setAttribute('aria-pressed', 'false');
+                });
+                
+                chip.classList.add('selected');
+                chip.setAttribute('aria-pressed', 'true');
+                
+                // Store selected values
+                if (type === 'empathy') {
+                    userApproach = chip.textContent.trim();
+                } else if (type === 'status') {
+                    userStatus = value;
+                } else if (type === 'challenge') {
+                    userChallenge = value;
+                } else if (type === 'leadership') {
+                    userLeadership = value;
+                }
+                
+                // Auto-advance after selection
+                setTimeout(() => {
+                    nextStep();
+                }, 800);
+            }
+        }
+
+        function submitName() {
+            const nameInput = document.getElementById('nameInput');
+            const name = nameInput.value.trim();
+            
+            if (name) {
+                userName = name;
+                // Disable the input and button
+                nameInput.disabled = true;
+                nameInput.style.opacity = '0.6';
+                const button = nameInput.nextElementSibling;
+                button.disabled = true;
+                button.style.opacity = '0.6';
+                
+                // Continue to next step
+                setTimeout(() => {
+                    nextStep();
+                }, 500);
+            } else {
+                // Highlight the input if empty
+                nameInput.style.borderColor = '#e85a4f';
+                nameInput.focus();
+                setTimeout(() => {
+                    nameInput.style.borderColor = 'var(--sand)';
+                }, 2000);
+            }
+        }
+
+        function nextStep() {
+            currentStep++;
+            if (currentStep < chatSteps.length) {
+                const step = chatSteps[currentStep];
+                let content = step.content;
+                
+                setTimeout(() => {
+                    addMessage(step.type, content);
+                }, 300);
+            }
+        }
+
+        function showResults() {
+            const phoneMockup = document.getElementById('phoneMockup');
+            const resultsPanel = document.getElementById('resultsPanel');
+            const floatingBuddy = document.getElementById('floatingBuddy');
+            
+            // Slide phone out
+            phoneMockup.classList.add('slide-out');
+            
+            // Show results
+            setTimeout(() => {
+                resultsPanel.classList.add('visible');
+                customizeResults();
+                
+                // Ensure scroll is at the very top
+                setTimeout(() => {
+                    // Force scroll to top for both the panel and the window
+                    resultsPanel.scrollTop = 0;
+                    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+                    document.documentElement.scrollTop = 0;
+                    document.body.scrollTop = 0;
+                }, 50);
+                
+                setTimeout(() => {
+                    floatingBuddy.classList.add('visible');
+                }, 1000);
+            }, 400);
+        }
+
+        function customizeResults() {
+            // Populate welcome pack and mini preview
+            populateWelcomePack();
+            populateMiniPreview();
+            
+            // Customize content based on user status
+            customizeContentByStatus();
+        }
+
+        function populateMiniPreview() {
+            // Update mini passport preview
+            document.getElementById('miniPassportName').textContent = (userName || 'PARTICIPANT').toUpperCase();
+            
+            // Set leadership style instead of status
+            const leadershipTexts = {
+                'authentic': 'Authentic Leader',
+                'influence': 'Influence Leader',
+                'coach': 'Coach Leader',
+                'strategic': 'Strategic Leader'
+            };
+            
+            const leadershipText = leadershipTexts[userLeadership] || 'Strategic Leader';
+            document.getElementById('miniPassportStatus').textContent = leadershipText;
+        }
+
+        function showWelcomePack() {
+            const popup = document.getElementById('passportPopup');
+            popup.classList.add('visible');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        function closeWelcomePack(event) {
+            // Only close if clicking on the backdrop or close button
+            if (event && event.target !== event.currentTarget && !event.target.classList.contains('popup-close')) {
+                return;
+            }
+            
+            const popup = document.getElementById('passportPopup');
+            popup.classList.remove('visible');
+            document.body.style.overflow = 'auto'; // Restore scrolling
+        }
+
+        function populateWelcomePack() {
+            // Set user name
+            document.getElementById('passportName').textContent = (userName || 'PARTICIPANT').toUpperCase();
+            
+            // Set leadership style with icon and text
+            const leadershipIcons = {
+                'authentic': '🌟',
+                'influence': '🚀',
+                'coach': '🤝',
+                'strategic': '🎯'
+            };
+            
+            const leadershipTexts = {
+                'authentic': 'Authentic Leader',
+                'influence': 'Influence Leader',
+                'coach': 'Coach Leader',
+                'strategic': 'Strategic Leader'
+            };
+            
+            document.getElementById('personalityIcon').textContent = leadershipIcons[userLeadership] || '🎯';
+            document.getElementById('personalityType').textContent = leadershipTexts[userLeadership] || 'Strategic Leader';
+            document.getElementById('statusLevel').textContent = leadershipTexts[userLeadership] || 'Strategic Leader';
+            
+            // Set challenge highlight based on user's focus
+            const challengeFocusMap = {
+                'learning': 'Skill Development & Learning',
+                'networking': 'Strategic Networking & Connections',
+                'innovation': 'Innovation & Future Trends',
+                'strategy': 'Strategic Vision & Planning',
+                'leadership': 'Leadership Excellence',
+                'collaboration': 'Team Synergy & Collaboration'
+            };
+            
+            const focusText = challengeFocusMap[userChallenge] || 'Strategic Leadership Development';
+            document.getElementById('challengeHighlight').innerHTML = `🎯 Primary Focus: ${focusText}`;
+            
+            // Set Club Med status
+            const statusTexts = {
+                'lc': 'LC (Local Coordinator)',
+                'mkt1': 'MKT 1',
+                'mkt2': 'MKT 2', 
+                'mktplus1': 'MKT+1',
+                'mktplus2': 'MKT+2',
+                'mktplus3': 'MKT+3',
+                'lkt': 'LKT (Leadership Team)'
+            };
+            document.getElementById('clubMedStatus').textContent = statusTexts[userStatus] || 'MKT';
+            
+            // Set Academy Days approach based on user's empathy selection
+            document.getElementById('userApproach').textContent = userApproach || 'Strategic & focused';
+            
+            // Set generated date
+            const now = new Date();
+            document.getElementById('generatedDate').textContent = now.toLocaleDateString('en-US');
+            
+
+        }
+        
+
+
+
+
+        function customizeContentByStatus() {
+            // Customize videos based on status
+            customizeVideosByStatus();
+            
+            // Customize to-do lists based on status
+            customizeToDoByStatus();
+            
+            // Customize documents based on status
+            customizeDocumentsByStatus();
+        }
+
+        function customizeVideosByStatus() {
+            const peopleVideos = document.getElementById('peopleVideos');
+            
+            // Define status-specific videos
+            const videosByStatus = {
+                'lc': [
+                    {
+                        id: 'lc-coordination',
+                        title: 'Local Coordination Best Practices',
+                        duration: '4:30',
+                        badge: 'LC Focus',
+                        thumbnail: 'linear-gradient(135deg, #1e2848 0%, #2a3a5c 100%)',
+                        icon: '🏝️'
+                    },
+                    {
+                        id: 'lc-team-management',
+                        title: 'Managing Local Teams Effectively',
+                        duration: '6:15',
+                        badge: 'Essential',
+                        thumbnail: 'linear-gradient(135deg, #a7bfb9 0%, #8aa8a1 100%)',
+                        icon: '👥'
+                    }
+                ],
+                'mkt1': [
+                    {
+                        id: 'mkt1-fundamentals',
+                        title: 'Marketing Fundamentals for Club Med',
+                        duration: '5:45',
+                        badge: 'MKT 1',
+                        thumbnail: 'linear-gradient(135deg, #1e2848 0%, #2a3a5c 100%)',
+                        icon: '📊'
+                    },
+                    {
+                        id: 'mkt1-customer-insights',
+                        title: 'Understanding Customer Journey',
+                        duration: '4:20',
+                        badge: 'Must Watch',
+                        thumbnail: 'linear-gradient(135deg, #a7bfb9 0%, #8aa8a1 100%)',
+                        icon: '🎯'
+                    }
+                ],
+                'mkt2': [
+                    {
+                        id: 'mkt2-advanced',
+                        title: 'Advanced Marketing Strategies',
+                        duration: '7:10',
+                        badge: 'MKT 2',
+                        thumbnail: 'linear-gradient(135deg, #1e2848 0%, #2a3a5c 100%)',
+                        icon: '📈'
+                    },
+                    {
+                        id: 'mkt2-digital',
+                        title: 'Digital Marketing Excellence',
+                        duration: '5:30',
+                        badge: 'Advanced',
+                        thumbnail: 'linear-gradient(135deg, #a7bfb9 0%, #8aa8a1 100%)',
+                        icon: '💻'
+                    }
+                ],
+                'mktplus1': [
+                    {
+                        id: 'mktplus1-leadership',
+                        title: 'Marketing Leadership & Strategy',
+                        duration: '8:00',
+                        badge: 'MKT+1',
+                        thumbnail: 'linear-gradient(135deg, #1e2848 0%, #2a3a5c 100%)',
+                        icon: '🎯'
+                    },
+                    {
+                        id: 'mktplus1-innovation',
+                        title: 'Innovation in Marketing Approach',
+                        duration: '6:45',
+                        badge: 'Strategic',
+                        thumbnail: 'linear-gradient(135deg, #a7bfb9 0%, #8aa8a1 100%)',
+                        icon: '🚀'
+                    }
+                ],
+                'mktplus2': [
+                    {
+                        id: 'mktplus2-global',
+                        title: 'Global Marketing Vision',
+                        duration: '9:15',
+                        badge: 'MKT+2',
+                        thumbnail: 'linear-gradient(135deg, #1e2848 0%, #2a3a5c 100%)',
+                        icon: '🌍'
+                    },
+                    {
+                        id: 'mktplus2-transformation',
+                        title: 'Leading Marketing Transformation',
+                        duration: '7:30',
+                        badge: 'Executive',
+                        thumbnail: 'linear-gradient(135deg, #a7bfb9 0%, #8aa8a1 100%)',
+                        icon: '⚡'
+                    }
+                ],
+                'mktplus3': [
+                    {
+                        id: 'mktplus3-executive',
+                        title: 'Executive Marketing Leadership',
+                        duration: '10:20',
+                        badge: 'MKT+3',
+                        thumbnail: 'linear-gradient(135deg, #1e2848 0%, #2a3a5c 100%)',
+                        icon: '👑'
+                    },
+                    {
+                        id: 'mktplus3-future',
+                        title: 'Future of Marketing at Club Med',
+                        duration: '8:45',
+                        badge: 'Visionary',
+                        thumbnail: 'linear-gradient(135deg, #a7bfb9 0%, #8aa8a1 100%)',
+                        icon: '🔮'
+                    }
+                ],
+                'lkt': [
+                    {
+                        id: 'lkt-strategic',
+                        title: 'Strategic Leadership Excellence',
+                        duration: '12:00',
+                        badge: 'LKT',
+                        thumbnail: 'linear-gradient(135deg, #1e2848 0%, #2a3a5c 100%)',
+                        icon: '⭐'
+                    },
+                    {
+                        id: 'lkt-transformation',
+                        title: 'Leading Organizational Change',
+                        duration: '9:30',
+                        badge: 'Leadership',
+                        thumbnail: 'linear-gradient(135deg, #a7bfb9 0%, #8aa8a1 100%)',
+                        icon: '🔄'
+                    }
+                ]
+            };
+
+            // Get videos for current status
+            const statusVideos = videosByStatus[userStatus] || videosByStatus['mkt1'];
+            
+            // Generate video HTML
+            const videosHTML = statusVideos.map(video => `
+                <div class="video-card" onclick="playVideo('${video.id}')">
+                    <div class="video-thumbnail">
+                        <div class="thumbnail-bg" style="background: ${video.thumbnail};">
+                            <div style="font-size: 3rem;">${video.icon}</div>
+                        </div>
+                        <div class="video-overlay">
+                            <div class="play-button">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M8 5v14l11-7z" fill="#1e2848"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="video-duration">${video.duration}</div>
+                        <div class="video-title-overlay">${video.title}</div>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-title">${video.title}</div>
+                        <span class="badge">${video.badge}</span>
+                    </div>
+                </div>
+            `).join('');
+            
+            peopleVideos.innerHTML = videosHTML;
+        }
+
+        function customizeToDoByStatus() {
+            // Define status-specific to-do items
+            const todosByStatus = {
+                'lc': {
+                    preEvent: [
+                        'Review local coordination protocols',
+                        'Connect with regional coordinators',
+                        'Prepare local team updates'
+                    ],
+                    day1: [
+                        'Attend LC-specific orientation session',
+                        'Meet with regional management',
+                        'Join local coordination workshop'
+                    ],
+                    day2: [
+                        'Participate in operational excellence sessions',
+                        'Share local best practices',
+                        'Network with other LCs'
+                    ],
+                    day3: [
+                        'Finalize operational action plans',
+                        'Schedule follow-up with regional team'
+                    ],
+                    postEvent: [
+                        'Implement new coordination processes',
+                        'Share learnings with local team'
+                    ]
+                },
+                'mkt1': {
+                    preEvent: [
+                        'Review marketing fundamentals materials',
+                        'Identify marketing mentors to connect with',
+                        'Prepare questions about customer insights'
+                    ],
+                    day1: [
+                        'Attend marketing basics workshop',
+                        'Meet senior marketing professionals',
+                        'Visit customer experience showcase'
+                    ],
+                    day2: [
+                        'Join digital marketing sessions',
+                        'Practice customer journey mapping',
+                        'Connect with MKT 2+ professionals'
+                    ],
+                    day3: [
+                        'Present learning summary',
+                        'Get feedback from marketing leaders'
+                    ],
+                    postEvent: [
+                        'Apply new marketing concepts',
+                        'Schedule mentoring sessions'
+                    ]
+                },
+                'mkt2': {
+                    preEvent: [
+                        'Review advanced marketing strategies',
+                        'Prepare campaign case studies',
+                        'Identify innovation opportunities'
+                    ],
+                    day1: [
+                        'Lead junior marketing discussions',
+                        'Attend strategic marketing sessions',
+                        'Share successful campaign examples'
+                    ],
+                    day2: [
+                        'Facilitate marketing workshops',
+                        'Mentor MKT 1 participants',
+                        'Explore new marketing technologies'
+                    ],
+                    day3: [
+                        'Present strategic recommendations',
+                        'Plan cross-team collaborations'
+                    ],
+                    postEvent: [
+                        'Implement advanced strategies',
+                        'Mentor junior team members'
+                    ]
+                },
+                'mktplus1': {
+                    preEvent: [
+                        'Prepare strategic marketing vision',
+                        'Review global market trends',
+                        'Plan leadership discussions'
+                    ],
+                    day1: [
+                        'Lead strategic planning sessions',
+                        'Meet with executive leadership',
+                        'Present market analysis insights'
+                    ],
+                    day2: [
+                        'Facilitate innovation workshops',
+                        'Guide strategic decision-making',
+                        'Mentor marketing teams'
+                    ],
+                    day3: [
+                        'Finalize strategic roadmap',
+                        'Commit to leadership initiatives'
+                    ],
+                    postEvent: [
+                        'Execute strategic initiatives',
+                        'Drive organizational change'
+                    ]
+                },
+                'mktplus2': {
+                    preEvent: [
+                        'Develop global marketing strategy',
+                        'Prepare transformation roadmap',
+                        'Plan executive presentations'
+                    ],
+                    day1: [
+                        'Present to executive committee',
+                        'Lead global strategy sessions',
+                        'Guide organizational direction'
+                    ],
+                    day2: [
+                        'Drive transformation initiatives',
+                        'Mentor senior leaders',
+                        'Shape future marketing vision'
+                    ],
+                    day3: [
+                        'Commit to global initiatives',
+                        'Plan organizational changes'
+                    ],
+                    postEvent: [
+                        'Lead global transformation',
+                        'Implement strategic changes'
+                    ]
+                },
+                'mktplus3': {
+                    preEvent: [
+                        'Prepare executive vision presentation',
+                        'Review global transformation strategy',
+                        'Plan leadership alignment sessions'
+                    ],
+                    day1: [
+                        'Deliver keynote presentation',
+                        'Lead executive strategy sessions',
+                        'Set organizational direction'
+                    ],
+                    day2: [
+                        'Guide transformation initiatives',
+                        'Mentor executive team',
+                        'Shape company future'
+                    ],
+                    day3: [
+                        'Finalize strategic commitments',
+                        'Plan global implementation'
+                    ],
+                    postEvent: [
+                        'Drive global transformation',
+                        'Lead organizational evolution'
+                    ]
+                },
+                'lkt': {
+                    preEvent: [
+                        'Prepare strategic leadership agenda',
+                        'Review organizational priorities',
+                        'Plan cross-functional initiatives'
+                    ],
+                    day1: [
+                        'Lead strategic planning sessions',
+                        'Guide organizational priorities',
+                        'Facilitate leadership alignment'
+                    ],
+                    day2: [
+                        'Drive strategic initiatives',
+                        'Mentor leadership team',
+                        'Shape organizational culture'
+                    ],
+                    day3: [
+                        'Commit to strategic objectives',
+                        'Plan organizational development'
+                    ],
+                    postEvent: [
+                        'Execute strategic leadership',
+                        'Drive organizational excellence'
+                    ]
+                }
+            };
+
+            const currentTodos = todosByStatus[userStatus] || todosByStatus['mkt1'];
+            
+            // Update each to-do section
+            updateToDoSection('preEventList', currentTodos.preEvent);
+            updateToDoSection('day1List', currentTodos.day1);
+            updateToDoSection('day2List', currentTodos.day2);
+            updateToDoSection('day3List', currentTodos.day3);
+            updateToDoSection('postEventList', currentTodos.postEvent);
+        }
+
+        function updateToDoSection(sectionId, items) {
+            const section = document.getElementById(sectionId);
+            if (section && items) {
+                section.innerHTML = items.map(item => `
+                    <div class="checklist-item">
+                        <div class="checkbox"></div>
+                        <span>${item}</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function customizeDocumentsByStatus() {
+            const docCards = document.getElementById('docCards');
+            
+            // Define status-specific documents
+            const docsByStatus = {
+                'lc': [
+                    'Local Coordination Handbook',
+                    'Regional Operations Guide',
+                    'Team Management Best Practices'
+                ],
+                'mkt1': [
+                    'Marketing Fundamentals Guide',
+                    'Customer Insights Toolkit',
+                    'Brand Guidelines Essentials'
+                ],
+                'mkt2': [
+                    'Advanced Marketing Strategies',
+                    'Digital Marketing Playbook',
+                    'Campaign Management Guide'
+                ],
+                'mktplus1': [
+                    'Strategic Marketing Leadership',
+                    'Innovation Framework Guide',
+                    'Cross-functional Collaboration'
+                ],
+                'mktplus2': [
+                    'Global Marketing Strategy',
+                    'Transformation Leadership Guide',
+                    'Executive Decision Framework'
+                ],
+                'mktplus3': [
+                    'Executive Leadership Excellence',
+                    'Visionary Strategy Development',
+                    'Organizational Change Management'
+                ],
+                'lkt': [
+                    'Strategic Leadership Framework',
+                    'Organizational Excellence Guide',
+                    'Change Management Toolkit'
+                ]
+            };
+
+            const currentDocs = docsByStatus[userStatus] || docsByStatus['mkt1'];
+            
+            const docsHTML = currentDocs.map(doc => `
+                <a href="#" class="doc-card" onclick="alert('Opening: ${doc}')">${doc}</a>
+            `).join('');
+            
+            docCards.innerHTML = docsHTML;
+        }
+
+        function toggleQuickLinks() {
+            const menu = document.getElementById('quickLinksMenu');
+            menu.classList.toggle('visible');
+        }
+
+        // Close menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById('quickLinksMenu');
+            const button = document.querySelector('.floating-cleo');
+            
+            if (!menu.contains(event.target) && !button.contains(event.target)) {
+                menu.classList.remove('visible');
+            }
+        });
+
+        function playVideo(videoId) {
+            alert(`Playing video: ${videoId}\n\nThis is a demonstration. In the final version, this video would play directly.`);
+        }
+
+        function accessWorkday() {
+            // Show confirmation message before redirecting
+            const confirmed = confirm(`🚀 Vous allez être redirigé vers votre plateforme Workday personnalisée.\n\nVous y trouverez :\n• Votre parcours d'onboarding personnalisé\n• Modules de formation adaptés à votre profil\n• Ressources sur la culture Club Med\n• Actions attendues de votre part\n\nContinuer vers Workday ?`);
+            
+            if (confirmed) {
+                // Open Workday in a new tab - using the exact Club Med Workday URL provided
+                window.open('https://wd3.myworkday.com/clubmed/d/home.htmld', '_blank');
+                
+                // Also show a success message
+                setTimeout(() => {
+                    alert('✅ Redirection vers Workday en cours...\n\nSi la page ne s\'ouvre pas automatiquement, vérifiez que les pop-ups sont autorisées dans votre navigateur.');
+                }, 500);
+            }
+        }
+
+        function goBackToConversation() {
+            const resultsPanel = document.getElementById('resultsPanel');
+            const phoneMockup = document.getElementById('phoneMockup');
+            const quickLinksMenu = document.getElementById('quickLinksMenu');
+            
+            // Hide quick links menu
+            quickLinksMenu.classList.remove('visible');
+            
+            // Hide results panel
+            resultsPanel.classList.remove('visible');
+            
+            // Show phone mockup again
+            setTimeout(() => {
+                phoneMockup.classList.remove('slide-out');
+            }, 300);
+        }
+
+
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set initial date
+            const now = new Date();
+            document.getElementById('generatedDate').textContent = now.toLocaleDateString('fr-FR');
+            console.log('Page loaded - Cleo ready!');
+            
+            // Start personalization automatically
+            setTimeout(() => {
+                startPersonalization();
+            }, 1000);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'978d224814b6f1a4',t:'MTc1NjgxNzQzNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
